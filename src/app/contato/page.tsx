@@ -1,0 +1,229 @@
+"use client";
+
+import { useState, FormEvent } from "react";
+import AnimateOnScroll from "@/components/AnimateOnScroll";
+import emailjs from "@emailjs/browser";
+
+export default function ContatoPage() {
+    const [formState, setFormState] = useState({
+        nome: "",
+        empresa: "",
+        email: "",
+        descricao: "",
+    });
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isSubmitted, setIsSubmitted] = useState(false);
+    const [error, setError] = useState("");
+
+    const handleSubmit = async (e: FormEvent) => {
+        e.preventDefault();
+        setIsSubmitting(true);
+        setError("");
+
+        try {
+            // REPLACE THESE WITH YOUR ACTUAL EMAILJS KEYS
+            // Sign up at https://www.emailjs.com/
+            const SERVICE_ID = "service_toist1d";
+            const TEMPLATE_ID = "template_jab1ajh";
+            const PUBLIC_KEY = "IoDkX9ZZl9XXHqEFD";
+
+            // If keys are not configured, throw a descriptive error for the user
+            if (
+                SERVICE_ID === "service_toist1d" ||
+                TEMPLATE_ID === "template_jab1ajh"
+            ) {
+                throw new Error(
+                    "Configuração de email pendente. Adicione suas chaves do EmailJS no código."
+                );
+            }
+
+            await emailjs.send(
+                SERVICE_ID,
+                TEMPLATE_ID,
+                {
+                    from_name: formState.nome,
+                    from_email: formState.email,
+                    company: formState.empresa,
+                    message: formState.descricao,
+                    to_email: "ghenriquecamacho@gmail.com",
+                },
+                PUBLIC_KEY
+            );
+
+            setIsSubmitted(true);
+        } catch (err: any) {
+            console.error("Erro ao enviar email:", err);
+            // More specific error message if it's the configuration error
+            if (err.message && err.message.includes("Configuração de email pendente")) {
+                setError(err.message);
+            } else {
+                setError(
+                    "Ocorreu um erro ao enviar sua mensagem. Por favor, tente novamente ou entre em contato diretamente pelo email."
+                );
+            }
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    const handleChange = (
+        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    ) => {
+        setFormState((prev) => ({
+            ...prev,
+            [e.target.name]: e.target.value,
+        }));
+    };
+
+    const inputClasses = `w-full bg-transparent border-b-2 border-gray-300 py-4 text-lg
+    focus:border-[#0038FF] focus:outline-none transition-colors duration-300
+    placeholder:text-gray-400`;
+
+    return (
+        <>
+            <section className="pt-40 pb-32 min-h-screen bg-white">
+                <div className="container-mib">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                        <AnimateOnScroll animation="slide-in-left">
+                            <span className="text-[#0038FF] text-sm font-semibold uppercase tracking-wider mb-4 block">
+                                Contato
+                            </span>
+                            <h1 className="text-5xl md:text-6xl font-bold leading-tight text-black mb-8">
+                                Vamos melhorar
+                                <br />seu sistema.
+                            </h1>
+                            <p className="text-xl text-gray-600 leading-relaxed mb-12">
+                                Conte sobre seu desafio. Respondemos em até 24 horas úteis.
+                            </p>
+
+                            <div className="space-y-6 text-gray-600">
+                                <div>
+                                    <p className="font-medium text-black mb-1">Email</p>
+                                    <a
+                                        href="mailto:contato@makeitbetter.com.br"
+                                        className="hover:text-[#0038FF] transition-colors"
+                                    >
+                                        contato@makeitbetter.com.br
+                                    </a>
+                                </div>
+                                <div>
+                                    <p className="font-medium text-black mb-1">Telefone</p>
+                                    <a
+                                        href="tel:+5511999999999"
+                                        className="hover:text-[#0038FF] transition-colors"
+                                    >
+                                        +55 11 99999-9999
+                                    </a>
+                                </div>
+                                <div>
+                                    <p className="font-medium text-black mb-1">Localização</p>
+                                    <p>São Paulo, SP - Brasil</p>
+                                </div>
+                            </div>
+                        </AnimateOnScroll>
+
+                        <AnimateOnScroll animation="slide-in-right">
+                            {isSubmitted ? (
+                                <div className="bg-gray-50 p-12 flex items-center justify-center min-h-[500px]">
+                                    <div className="text-center">
+                                        <div className="w-16 h-16 bg-[#0038FF] rounded-full flex items-center justify-center mx-auto mb-6">
+                                            <svg
+                                                className="w-8 h-8 text-white"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <path
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    strokeWidth={2}
+                                                    d="M5 13l4 4L19 7"
+                                                />
+                                            </svg>
+                                        </div>
+                                        <h3 className="text-2xl font-bold text-black mb-4">
+                                            Mensagem enviada!
+                                        </h3>
+                                        <p className="text-gray-600">
+                                            Entraremos em contato em até 24 horas úteis.
+                                        </p>
+                                    </div>
+                                </div>
+                            ) : (
+                                <form
+                                    onSubmit={handleSubmit}
+                                    className="bg-gray-50 p-8 md:p-12"
+                                >
+                                    <div className="space-y-8">
+                                        <div>
+                                            <input
+                                                type="text"
+                                                name="nome"
+                                                placeholder="Seu nome"
+                                                required
+                                                value={formState.nome}
+                                                onChange={handleChange}
+                                                className={inputClasses}
+                                            />
+                                        </div>
+                                        <div>
+                                            <input
+                                                type="text"
+                                                name="empresa"
+                                                placeholder="Sua empresa"
+                                                required
+                                                value={formState.empresa}
+                                                onChange={handleChange}
+                                                className={inputClasses}
+                                            />
+                                        </div>
+                                        <div>
+                                            <input
+                                                type="email"
+                                                name="email"
+                                                placeholder="Seu email"
+                                                required
+                                                value={formState.email}
+                                                onChange={handleChange}
+                                                className={inputClasses}
+                                            />
+                                        </div>
+                                        <div>
+                                            <textarea
+                                                name="descricao"
+                                                placeholder="Descreva seu desafio ou necessidade..."
+                                                required
+                                                rows={4}
+                                                value={formState.descricao}
+                                                onChange={handleChange}
+                                                className={`${inputClasses} resize-none`}
+                                            />
+                                        </div>
+                                    </div>
+
+                                    {error && (
+                                        <div className="mt-6 p-4 bg-red-50 text-red-600 text-sm border-l-4 border-red-500">
+                                            {error}
+                                        </div>
+                                    )}
+
+                                    <button
+                                        type="submit"
+                                        disabled={isSubmitting}
+                                        className={`mt-12 w-full py-5 text-lg font-medium transition-all duration-300
+                      ${isSubmitting
+                                                ? "bg-gray-400 cursor-not-allowed"
+                                                : "bg-[#0038FF] hover:bg-[#0030DD] hover:scale-[1.02]"
+                                            } text-white`}
+                                    >
+                                        {isSubmitting ? "Enviando..." : "Enviar mensagem"}
+                                    </button>
+                                </form>
+                            )}
+                        </AnimateOnScroll>
+                    </div>
+                </div>
+            </section>
+        </>
+    );
+}
