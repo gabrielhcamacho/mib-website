@@ -5,7 +5,7 @@ const footerLinks = {
         { label: "Home", href: "/" },
         { label: "Serviços", href: "/servicos" },
         { label: "Processos", href: "/processos" },
-        { label: "Cases", href: "/cases" },
+        // { label: "Cases", href: "/cases" },
         { label: "Sobre", href: "/sobre" },
         { label: "Contato", href: "/contato" },
     ],

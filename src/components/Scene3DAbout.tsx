@@ -1,98 +1,112 @@
 "use client";
 
-import { Canvas } from "@react-three/fiber";
-import { Float, ContactShadows, Environment, Text3D, Center } from "@react-three/drei";
-import { Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { Float, Environment } from "@react-three/drei";
+import { Suspense, useRef, useMemo } from "react";
+import * as THREE from "three";
 
-function AboutGeometries() {
+function Wave() {
+    const meshRef = useRef<THREE.Mesh>(null);
+
+    // Create wave geometry with more vertices for smooth animation
+    const geometry = useMemo(() => {
+        const geo = new THREE.PlaneGeometry(10, 10, 64, 64);
+        return geo;
+    }, []);
+
+    useFrame(({ clock }) => {
+        if (!meshRef.current) return;
+
+        const positions = meshRef.current.geometry.attributes.position;
+        const time = clock.getElapsedTime();
+
+        for (let i = 0; i < positions.count; i++) {
+            const x = positions.getX(i);
+            const y = positions.getY(i);
+
+            // Create gentle wave effect
+            const waveX = Math.sin(x * 0.5 + time * 0.8) * 0.3;
+            const waveY = Math.sin(y * 0.5 + time * 0.6) * 0.3;
+
+            positions.setZ(i, waveX + waveY);
+        }
+
+        positions.needsUpdate = true;
+        meshRef.current.geometry.computeVertexNormals();
+    });
+
     return (
-        <group>
-            {/* Floating rings representing collaboration and unity */}
-            <Float speed={2} rotationIntensity={0.3} floatIntensity={1}>
-                <mesh rotation={[Math.PI / 2, 0, 0]} position={[-1.5, 0, 0]}>
-                    <torusGeometry args={[1, 0.1, 16, 32]} />
+        <mesh
+            ref={meshRef}
+            geometry={geometry}
+            rotation={[-Math.PI / 2.5, 0, 0]}
+            position={[0, -1, 0]}
+        >
+            <meshStandardMaterial
+                color="#0038FF"
+                wireframe={true}
+                transparent
+                opacity={0.15}
+            />
+        </mesh>
+    );
+}
+
+function FloatingSpheres() {
+    return (
+        <>
+            {/* Main accent sphere */}
+            <Float speed={2} rotationIntensity={0.2} floatIntensity={1}>
+                <mesh position={[2, 0.5, -1]}>
+                    <sphereGeometry args={[0.3, 32, 32]} />
                     <meshStandardMaterial
                         color="#0038FF"
-                        roughness={0.3}
+                        roughness={0.2}
                         metalness={0.8}
                     />
                 </mesh>
             </Float>
 
-            <Float speed={2.5} rotationIntensity={0.3} floatIntensity={1.2} delay={0.5}>
-                <mesh rotation={[Math.PI / 3, Math.PI / 4, 0]} position={[1.5, 0.5, 0]}>
-                    <torusGeometry args={[0.8, 0.1, 16, 32]} />
+            {/* Secondary smaller spheres */}
+            <Float speed={3} rotationIntensity={0.1} floatIntensity={1.5}>
+                <mesh position={[-2, 1, -2]}>
+                    <sphereGeometry args={[0.15, 32, 32]} />
                     <meshStandardMaterial
                         color="#e0e0e0"
-                        roughness={0.2}
+                        roughness={0.3}
                         metalness={0.9}
                     />
                 </mesh>
             </Float>
 
-            {/* Central connecting element - represents "together" */}
-            <Float speed={3} rotationIntensity={0.5} floatIntensity={0.8}>
-                <mesh position={[0, 0, 0]}>
-                    <sphereGeometry args={[0.4, 32, 32]} />
+            <Float speed={2.5} rotationIntensity={0.1} floatIntensity={1.2}>
+                <mesh position={[1.5, -0.5, -1.5]}>
+                    <sphereGeometry args={[0.1, 32, 32]} />
                     <meshStandardMaterial
                         color="#0038FF"
-                        roughness={0.1}
-                        metalness={0.9}
+                        roughness={0.2}
+                        metalness={0.8}
                         emissive="#0038FF"
                         emissiveIntensity={0.3}
                     />
                 </mesh>
             </Float>
-
-            {/* Orbiting particles representing continuous improvement */}
-            {Array.from({ length: 8 }).map((_, i) => {
-                const angle = (i / 8) * Math.PI * 2;
-                const radius = 2.5;
-                const x = Math.cos(angle) * radius;
-                const z = Math.sin(angle) * radius;
-
-                return (
-                    <Float
-                        key={i}
-                        speed={1.5 + i * 0.2}
-                        rotationIntensity={0}
-                        floatIntensity={0.5}
-                    >
-                        <mesh position={[x, Math.sin(i) * 0.5, z]}>
-                            <sphereGeometry args={[0.08, 16, 16]} />
-                            <meshStandardMaterial
-                                color={i % 2 === 0 ? "#0038FF" : "#ffffff"}
-                                emissive={i % 2 === 0 ? "#0038FF" : "#ffffff"}
-                                emissiveIntensity={i % 2 === 0 ? 1 : 0.5}
-                            />
-                        </mesh>
-                    </Float>
-                );
-            })}
-        </group>
+        </>
     );
 }
 
 export default function Scene3DAbout() {
     return (
-        <div className="w-full h-full min-h-[500px]">
-            <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
-                <ambientLight intensity={0.4} />
-                <directionalLight position={[10, 10, 5]} intensity={1.5} />
-                <pointLight position={[0, 0, 0]} intensity={1} color="#0038FF" />
+        <div className="w-full h-full min-h-[400px]">
+            <Canvas camera={{ position: [0, 2, 5], fov: 50 }}>
+                <ambientLight intensity={0.6} />
+                <directionalLight position={[5, 10, 5]} intensity={1} />
 
                 <Suspense fallback={null}>
-                    <AboutGeometries />
-                    <Environment preset="studio" />
+                    <Wave />
+                    <FloatingSpheres />
+                    <Environment preset="city" />
                 </Suspense>
-
-                <ContactShadows
-                    position={[0, -3, 0]}
-                    opacity={0.25}
-                    scale={10}
-                    blur={2}
-                    far={4}
-                />
             </Canvas>
         </div>
     );

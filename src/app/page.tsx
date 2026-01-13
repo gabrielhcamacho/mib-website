@@ -188,8 +188,8 @@ export default function HomePage() {
                 <Button href="/contato" variant="primary" size="lg">
                   Falar com especialista
                 </Button>
-                <Button href="/cases" variant="outline" size="lg">
-                  Ver cases
+                <Button href="/servicos" variant="outline" size="lg">
+                  Nossos serviços
                 </Button>
               </div>
             </AnimateOnScroll>
