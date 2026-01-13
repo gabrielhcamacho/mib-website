@@ -4,6 +4,8 @@ import CaseCard from "@/components/CaseCard";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import GeometricBackground from "@/components/GeometricBackground";
 import Link from "next/link";
+import Scene3D from "@/components/Scene3D";
+import ContactSection from "@/components/ContactSection";
 
 const services = [
   {
@@ -383,7 +385,7 @@ export default function HomePage() {
       </section>
 
       {/* Cases Section */}
-      <section className="py-32 bg-gray-50">
+      {/* <section className="py-32 bg-gray-50">
         <div className="container-mib">
           <AnimateOnScroll animation="fade-in-up" className="mb-16">
             <span className="text-[#0038FF] text-sm font-semibold uppercase tracking-wider mb-4 block">
@@ -433,7 +435,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Sobre Section */}
       <section className="py-32 bg-white">
@@ -462,40 +464,41 @@ export default function HomePage() {
             </AnimateOnScroll>
 
             <AnimateOnScroll animation="slide-in-right">
-              <div className="relative">
-                <div className="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                  <div className="text-center">
-                    <p className="text-6xl font-bold text-[#0038FF] mb-4">
+              <div className="relative h-full min-h-[500px]">
+                {/* 3D Scene Background */}
+                <div className="absolute inset-0 overflow-visible">
+                  <Scene3D />
+                </div>
+
+                {/* MIB Branding Overlay */}
+                <div className="relative z-10 h-full flex flex-col items-center justify-center text-center p-8">
+                  <div className="bg-white/90 backdrop-blur-sm p-8 rounded-lg border border-gray-100 shadow-lg">
+                    <h3 className="text-6xl md:text-7xl font-bold text-[#0038FF] mb-2">
                       MIB
+                    </h3>
+                    <p className="text-xl font-semibold text-black mb-6">
+                      Make It Better
                     </p>
-                    <p className="text-gray-500">Make It Better</p>
+                    <div className="w-16 h-px bg-[#0038FF] mx-auto mb-6" />
+                    <p className="text-gray-600 text-sm leading-relaxed max-w-sm">
+                      Nossa missão é clara: melhorar. Melhorar seus processos,
+                      melhorar sua tecnologia, melhorar seus resultados.
+                      Cada projeto é uma oportunidade de transformar o bom em excepcional.
+                    </p>
                   </div>
                 </div>
-                <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-[#0038FF]" />
+
+                {/* Decorative elements */}
+                <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-[#0038FF]/10 backdrop-blur-sm rounded-full z-[-1]" />
+                <div className="absolute -top-6 -left-6 w-32 h-32 border-2 border-[#0038FF]/20 rounded-full z-[-1]" />
               </div>
             </AnimateOnScroll>
           </div>
         </div>
       </section>
 
-      {/* CTA Final */}
-      <section className="py-32 bg-black text-white">
-        <div className="container-mib text-center">
-          <AnimateOnScroll animation="scale-in">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 leading-tight">
-              Pronto para eliminar
-              <br />o caos operacional?
-            </h2>
-            <p className="text-gray-400 text-xl mb-12 max-w-2xl mx-auto">
-              Vamos conversar sobre como podemos transformar seus processos e
-              trazer alívio para sua operação.
-            </p>
-            <Button href="/contato" variant="primary" size="lg">
-              Entrar em contato
-            </Button>
-          </AnimateOnScroll>
-        </div>
-      </section>
+      {/* Contato Section */}
+      <ContactSection />
     </>
   );
 }

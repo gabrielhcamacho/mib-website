@@ -10,7 +10,7 @@ const steps = [
         title: "Diagnóstico profundo",
         description:
             "Começamos entendendo seu negócio em profundidade. Mapeamos processos, identificamos gargalos, entrevistamos usuários e documentamos requisitos.",
-        duration: "1-2 semanas",
+        duration: "1 semana",
     },
     {
         number: "02",
@@ -23,15 +23,15 @@ const steps = [
         number: "03",
         title: "Arquitetura",
         description:
-            "Definimos a estrutura técnica da solução, escolhendo as tecnologias certas para cada necessidade e garantindo escalabilidade.",
-        duration: "1-2 semanas",
+            "Definimos a estrutura técnica da solução, desenhando as telas e escolhendo as tecnologias certas para cada necessidade e garantindo escalabilidade.",
+        duration: "1 semana",
     },
     {
         number: "04",
         title: "Desenvolvimento",
         description:
             "Construímos a solução em ciclos curtos, entregando valor incrementalmente. Você acompanha o progresso e valida cada entrega.",
-        duration: "4-12 semanas",
+        duration: "2-10 semanas",
     },
     {
         number: "05",
@@ -137,7 +137,7 @@ export default function ProcessosPage() {
                                             }
                                             delay={100}
                                         >
-                                            <span className="text-7xl font-bold text-gray-100">
+                                            <span className="text-7xl font-bold text-gray-200">
                                                 {step.number}
                                             </span>
                                             <h3 className="text-2xl font-bold text-black mt-2 mb-4">
@@ -156,8 +156,8 @@ export default function ProcessosPage() {
                                     <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                                         <div
                                             className={`w-5 h-5 rounded-full border-4 transition-all duration-500 ${index <= activeStep
-                                                    ? "bg-[#0038FF] border-[#0038FF]"
-                                                    : "bg-white border-gray-300"
+                                                ? "bg-[#0038FF] border-[#0038FF]"
+                                                : "bg-white border-gray-300"
                                                 }`}
                                         />
                                     </div>
@@ -189,8 +189,8 @@ export default function ProcessosPage() {
                                     <div className="absolute -left-8 top-0">
                                         <div
                                             className={`w-4 h-4 rounded-full border-4 transition-all duration-500 ${index <= activeStep
-                                                    ? "bg-[#0038FF] border-[#0038FF]"
-                                                    : "bg-white border-gray-300"
+                                                ? "bg-[#0038FF] border-[#0038FF]"
+                                                : "bg-white border-gray-300"
                                                 }`}
                                         />
                                     </div>
@@ -235,7 +235,7 @@ export default function ProcessosPage() {
                         <AnimateOnScroll animation="fade-in-up" delay={200}>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8 border-t border-gray-200">
                                 <div>
-                                    <p className="text-4xl font-bold text-[#0038FF] mb-2">8-16</p>
+                                    <p className="text-4xl font-bold text-[#0038FF] mb-2">5-16</p>
                                     <p className="text-gray-600">Semanas em média</p>
                                 </div>
                                 <div>

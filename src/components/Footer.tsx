@@ -10,9 +10,9 @@ const footerLinks = {
         { label: "Contato", href: "/contato" },
     ],
     contact: {
-        email: "contato@makeitbetter.com.br",
-        phone: "+55 11 99999-9999",
-        address: "São Paulo, SP - Brasil",
+        email: "gabriel@makeitbetter.com.br",
+        phone: "+55 47 98826-5545",
+        address: "Praia Brava, Itajai, SC - Brasil",
     },
     social: [
         { label: "LinkedIn", href: "https://linkedin.com", icon: "linkedin" },

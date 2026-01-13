@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
+import Link from "next/link";
 
 interface ServiceCardProps {
     title: string;
@@ -16,8 +17,9 @@ export default function ServiceCard({
     index = 0,
 }: ServiceCardProps) {
     return (
-        <div
-            className="group relative bg-black text-white p-8 transition-all duration-500 hover:scale-[1.02]"
+        <Link
+            href="/servicos"
+            className="group relative bg-black text-white p-8 transition-all duration-500 hover:scale-[1.02] block"
             style={{ animationDelay: `${index * 100}ms` }}
         >
             {/* Border overlay for hover effect */}
@@ -62,6 +64,6 @@ export default function ServiceCard({
             <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
                 <div className="absolute inset-0 bg-gradient-to-br from-[#0038FF]/5 to-transparent" />
             </div>
-        </div>
+        </Link>
     );
 }

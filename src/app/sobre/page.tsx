@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import Button from "@/components/Button";
+import Scene3DAbout from "@/components/Scene3DAbout";
 
 export const metadata: Metadata = {
     title: "Sobre | MIB - Make It Better",
@@ -43,15 +44,37 @@ export default function SobrePage() {
                         </AnimateOnScroll>
 
                         <AnimateOnScroll animation="slide-in-right">
-                            <div className="relative">
-                                <div className="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                                    <div className="text-center">
-                                        <p className="text-8xl font-bold text-[#0038FF]">MIB</p>
-                                        <p className="text-gray-500 text-xl mt-4">Make It Better</p>
+                            <div className="relative h-full min-h-[500px] bg-black overflow-hidden rounded-2xl">
+                                {/* 3D Scene Background - Full coverage */}
+                                <div className="absolute inset-0">
+                                    <Scene3DAbout />
+                                </div>
+
+                                {/* Dark overlay for better text contrast */}
+                                <div className="absolute inset-0 bg-gradient-to-br from-black/40 via-transparent to-black/60" />
+
+                                {/* MIB Branding - Minimalist overlay */}
+                                <div className="relative z-10 h-full flex flex-col items-center justify-center text-center p-12">
+                                    <div className="space-y-6">
+                                        <h3 className="text-7xl md:text-8xl font-bold text-white tracking-tight">
+                                            MIB
+                                        </h3>
+
+                                        <div className="space-y-3">
+                                            <div className="w-20 h-px bg-white/40 mx-auto" />
+
+                                            <p className="text-white/90 text-lg font-light tracking-wide">
+                                                Make It Better
+                                            </p>
+
+                                            <div className="w-20 h-px bg-white/40 mx-auto" />
+                                        </div>
+
+                                        <p className="text-[#0038FF] text-2xl font-semibold italic mt-8 drop-shadow-lg">
+                                            together
+                                        </p>
                                     </div>
                                 </div>
-                                <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-[#0038FF]" />
-                                <div className="absolute -top-6 -left-6 w-16 h-16 border-2 border-[#0038FF]" />
                             </div>
                         </AnimateOnScroll>
                     </div>

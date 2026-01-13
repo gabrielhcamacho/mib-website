@@ -8,7 +8,7 @@ const navItems = [
     { label: "Home", href: "/" },
     { label: "Serviços", href: "/servicos" },
     { label: "Processos", href: "/processos" },
-    { label: "Cases", href: "/cases" },
+    //{ label: "Cases", href: "/cases" },
     { label: "Sobre", href: "/sobre" },
     { label: "Contato", href: "/contato" },
 ];
@@ -34,8 +34,8 @@ export default function Header() {
     return (
         <header
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled
-                    ? "bg-white/95 backdrop-blur-md shadow-sm py-4"
-                    : "bg-transparent py-6"
+                ? "bg-white/95 backdrop-blur-md shadow-sm py-4"
+                : "bg-transparent py-6"
                 }`}
         >
             <div className="container-mib flex items-center justify-between">
@@ -102,8 +102,8 @@ export default function Header() {
             {/* Mobile Menu */}
             <div
                 className={`lg:hidden fixed inset-0 bg-white transition-all duration-500 ${isMobileMenuOpen
-                        ? "opacity-100 pointer-events-auto"
-                        : "opacity-0 pointer-events-none"
+                    ? "opacity-100 pointer-events-auto"
+                    : "opacity-0 pointer-events-none"
                     }`}
                 style={{ top: "80px" }}
             >
@@ -113,8 +113,8 @@ export default function Header() {
                             key={item.href}
                             href={item.href}
                             className={`text-2xl font-medium transition-all duration-300 ${isMobileMenuOpen
-                                    ? "opacity-100 translate-x-0"
-                                    : "opacity-0 -translate-x-4"
+                                ? "opacity-100 translate-x-0"
+                                : "opacity-0 -translate-x-4"
                                 } ${pathname === item.href ? "text-[#0038FF]" : "text-black"}`}
                             style={{ transitionDelay: `${index * 50}ms` }}
                         >
@@ -124,8 +124,8 @@ export default function Header() {
                     <Link
                         href="/contato"
                         className={`mt-4 inline-flex items-center justify-center px-8 py-4 bg-[#0038FF] text-white text-lg font-medium transition-all duration-300 ${isMobileMenuOpen
-                                ? "opacity-100 translate-y-0"
-                                : "opacity-0 translate-y-4"
+                            ? "opacity-100 translate-y-0"
+                            : "opacity-0 translate-y-4"
                             }`}
                         style={{ transitionDelay: "300ms" }}
                     >
