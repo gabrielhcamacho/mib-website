@@ -56,7 +56,10 @@ export default function AnimateOnScroll({
             ref={ref}
             className={`${className} ${isVisible ? animationClasses[animation] : "opacity-0"
                 }`}
-            style={{ animationDelay: `${delay}ms` }}
+            style={{
+                animationDelay: `${delay}ms`,
+                animationFillMode: 'both'
+            }}
         >
             {children}
         </div>
