@@ -97,13 +97,13 @@ export default function SlidePresentation({
     }, [nextSlide, prevSlide, toggleFullscreen, isFullscreen]);
 
     return (
-        <div className="relative w-full h-screen bg-white overflow-hidden">
+        <div className="relative w-full h-screen bg-white overflow-hidden print:h-auto print:overflow-visible">
             {/* Slides Container */}
-            <div className="relative w-full h-full">
+            <div className="relative w-full h-full print:h-auto print:overflow-visible">
                 {slides.map((slide, index) => (
                     <div
                         key={slide.id}
-                        className={`absolute inset-0 transition-all duration-500 ease-out ${index === currentSlide
+                        className={`absolute inset-0 transition-all duration-500 ease-out print:relative print:inset-auto print:opacity-100 print:translate-x-0 print:block print:h-screen print:page-break-after-always ${index === currentSlide
                             ? "opacity-100 translate-x-0"
                             : index < currentSlide
                                 ? "opacity-0 -translate-x-full"
@@ -116,7 +116,7 @@ export default function SlidePresentation({
             </div>
 
             {/* Navigation Controls */}
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-6 z-50">
+            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-6 z-50 print:hidden">
                 {/* Previous Button */}
                 <button
                     onClick={prevSlide}
@@ -158,7 +158,7 @@ export default function SlidePresentation({
             </div>
 
             {/* Top Controls */}
-            <div className="absolute top-6 right-6 flex items-center gap-4 z-50">
+            <div className="absolute top-6 right-6 flex items-center gap-4 z-50 print:hidden">
                 {/* Slide Counter */}
                 <div className="px-4 py-2 bg-white/90 rounded-full border border-gray-200 text-sm font-medium text-gray-600 shadow-lg">
                     {currentSlide + 1} / {slides.length}
@@ -183,7 +183,7 @@ export default function SlidePresentation({
             </div>
 
             {/* Keyboard Hints */}
-            <div className="absolute bottom-8 right-6 text-xs text-gray-400 hidden md:block">
+            <div className="absolute bottom-8 right-6 text-xs text-gray-400 hidden md:block print:hidden">
                 <span className="px-2 py-1 bg-gray-100 rounded mr-1">←</span>
                 <span className="px-2 py-1 bg-gray-100 rounded mr-1">→</span>
                 <span className="text-gray-400 mr-3">navegar</span>
